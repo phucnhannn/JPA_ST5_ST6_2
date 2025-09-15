@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
         
-    <wb-module deploy-name="JPAST56">
+    <wb-module deploy-name="JPAST56_2">
                 
         <wb-resource deploy-path="/" source-path="/target/m2e-wtp/web-resources"/>
                 
@@ -15,9 +15,9 @@
         <!-- Add libs folder so local migrated jars are published to WEB-INF/lib -->
         <wb-resource deploy-path="/WEB-INF/lib" source-path="/libs"/>
                 
-        <property name="context-root" value="JPAST56"/>
+        <property name="context-root" value="JPAST56_2"/>
                 
-        <property name="java-output-path" value="/JPAST56/target/classes"/>
+        <property name="java-output-path" value="/JPAST56_2/target/classes"/>
             
     </wb-module>
     

@@ -49,16 +49,39 @@
         <div class="col-12">
             <h3>Chức năng chính</h3>
         </div>
-        <div class="col-md-6">
-            <a href="<c:url value='/user/category' />" class="btn btn-outline-primary w-100 mb-3">
-                Quản lý danh mục
-            </a>
-        </div>
-        <div class="col-md-6">
-            <a href="<c:url value='/login' />" class="btn btn-outline-success w-100 mb-3">
-                Đăng nhập hệ thống
-            </a>
-        </div>
+        <c:set var="current" value="${sessionScope.currentUser}"/>
+        <c:choose>
+            <c:when test="${not empty current && current.roleId == 3}">
+                <!-- Admin: hiển thị 3 nút quản trị -->
+                <div class="col-md-4">
+                    <a href="<c:url value='/admin/category' />" class="btn btn-outline-primary w-100 mb-3">Quản lý danh mục</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="<c:url value='/admin/video' />" class="btn btn-outline-primary w-100 mb-3">Quản lý video</a>
+                </div>
+                <div class="col-md-4">
+                    <a href="<c:url value='/admin/user' />" class="btn btn-outline-primary w-100 mb-3">Quản lý user</a>
+                </div>
+            </c:when>
+            <c:when test="${not empty current}">
+                <!-- Đã đăng nhập (user/manager): đi thẳng vào quản lý danh mục như hiện tại -->
+                <div class="col-md-6">
+                    <a href="<c:url value='/user/category' />" class="btn btn-outline-primary w-100 mb-3">Quản lý danh mục</a>
+                </div>
+                <div class="col-md-6">
+                    <a href="<c:url value='/login' />" class="btn btn-outline-success w-100 mb-3">Đăng nhập hệ thống</a>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <!-- Khách: đổi nút thành "Quản lý" -->
+                <div class="col-md-6">
+                    <a href="<c:url value='/user/category' />" class="btn btn-outline-primary w-100 mb-3">Quản lý</a>
+                </div>
+                <div class="col-md-6">
+                    <a href="<c:url value='/login' />" class="btn btn-outline-success w-100 mb-3">Đăng nhập hệ thống</a>
+                </div>
+            </c:otherwise>
+        </c:choose>
     </div>
 </body>
 </html>

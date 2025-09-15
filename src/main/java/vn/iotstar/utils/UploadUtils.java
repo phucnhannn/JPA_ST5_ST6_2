@@ -25,10 +25,13 @@ public final class UploadUtils {
         String ext = getExt(submitted);
         String contentType = safeLower(filePart.getContentType());
 
-        // Ensure only images are accepted
-        if (contentType == null || !contentType.startsWith("image/")) {
+        boolean isImage = contentType != null && contentType.startsWith("image/");
+        boolean isMp4 = "video/mp4".equals(contentType) || ".mp4".equalsIgnoreCase(ext);
+
+        // Ensure only images or mp4 videos are accepted
+        if (!(isImage || isMp4)) {
             if (!isAllowedExt(ext)) {
-                throw new IOException("Only image uploads are allowed");
+                throw new IOException("Only image or MP4 video uploads are allowed");
             }
         }
 
@@ -38,11 +41,11 @@ public final class UploadUtils {
         }
         if (ext.isBlank()) {
             // Final fallback
-            ext = ".png";
+            ext = isMp4 ? ".mp4" : ".png";
         }
 
-        String base = sanitizeFileName(removeExt(submitted != null ? submitted : "image"));
-        if (base.isBlank()) base = "img";
+        String base = sanitizeFileName(removeExt(submitted != null ? submitted : (isMp4 ? "video" : "image")));
+        if (base.isBlank()) base = isMp4 ? "vid" : "img";
         String safeName = base + "_" + UUID.randomUUID() + ext.toLowerCase(Locale.ROOT);
 
         String realUploadDir = req.getServletContext().getRealPath("/uploads");
@@ -109,7 +112,7 @@ public final class UploadUtils {
 
     private static boolean isAllowedExt(String ext) {
         String e = ext == null ? "" : ext.toLowerCase(Locale.ROOT);
-        return e.equals(".png") || e.equals(".jpg") || e.equals(".jpeg") || e.equals(".gif") || e.equals(".webp") || e.equals(".svg");
+        return e.equals(".png") || e.equals(".jpg") || e.equals(".jpeg") || e.equals(".gif") || e.equals(".webp") || e.equals(".svg") || e.equals(".mp4");
     }
 
     private static String getSubmittedFileName(Part part) {
@@ -154,6 +157,7 @@ public final class UploadUtils {
             case "image/gif": return ".gif";
             case "image/webp": return ".webp";
             case "image/svg+xml": return ".svg";
+            case "video/mp4": return ".mp4";
             default:
                 if (ct.startsWith("image/")) {
                     return "." + ct.substring("image/".length());

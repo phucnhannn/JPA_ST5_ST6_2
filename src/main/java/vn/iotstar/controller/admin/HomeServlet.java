@@ -30,6 +30,6 @@ public class HomeServlet extends HttpServlet {
         List<Category> items = service.findAll();
         req.setAttribute("currentUser", current);
         req.setAttribute("categories", items);
-        req.getRequestDispatcher("/views/admin/categories.jsp").forward(req, resp);
+        req.getRequestDispatcher("/views/admin/home.jsp").forward(req, resp);
     }
 }

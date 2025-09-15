@@ -2,6 +2,7 @@ package vn.iotstar.service;
 
 import vn.iotstar.entity.User;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
@@ -10,4 +11,8 @@ public interface UserService {
     Optional<User> findById(Integer id);
     User create(User user);
     User update(User user);
+    // Admin
+    List<User> findAll();
+    List<User> search(String keyword);
+    boolean delete(Integer id);
 }

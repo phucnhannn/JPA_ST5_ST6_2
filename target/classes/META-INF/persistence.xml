@@ -9,6 +9,7 @@
 
 		<class>vn.iotstar.entity.User</class>
 		<class>vn.iotstar.entity.Category</class>
+		<class>vn.iotstar.entity.Video</class>
 		<exclude-unlisted-classes>true</exclude-unlisted-classes>
 
 		<properties>

@@ -5,6 +5,7 @@ import vn.iotstar.dao.UserDao;
 import vn.iotstar.entity.User;
 import vn.iotstar.service.UserService;
 
+import java.util.List;
 import java.util.Optional;
 
 public class UserServiceImpl implements UserService {
@@ -34,5 +35,20 @@ public class UserServiceImpl implements UserService {
     @Override
     public User update(User user) {
         return dao.update(user);
+    }
+
+    @Override
+    public List<User> findAll() {
+        return dao.findAll();
+    }
+
+    @Override
+    public List<User> search(String keyword) {
+        return dao.search(keyword);
+    }
+
+    @Override
+    public boolean delete(Integer id) {
+        return dao.remove(id);
     }
 }

@@ -6,13 +6,24 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Danh mục - Admin</title>
+    <style>
+      .btn{display:inline-block;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid #66bb6a}
+      .btn-outline{background:#fff;color:#66bb6a}
+      .btn-group{display:inline-flex;gap:10px;vertical-align:middle;margin-left:8px}
+    </style>
 </head>
 <body>
 <table align="center" width="95%" cellpadding="0" cellspacing="0" border="0">
   <tr><td height="12"></td></tr>
   <tr>
     <td>
-      <h2>Danh mục của tôi (Admin)</h2>
+      <h2>
+        Danh mục của tôi (Admin)
+        <span class="btn-group">
+          <a class="btn btn-outline" href="${pageContext.request.contextPath}/admin/video">Quản lý Video</a>
+          <a class="btn btn-outline" href="${pageContext.request.contextPath}/admin/user">Quản lý User</a>
+        </span>
+      </h2>
       <p>Xin chào, <c:out value="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}"/>. Chỉ được sửa/xóa danh mục do bạn tạo.</p>
 
       <table width="100%" cellpadding="8" cellspacing="0" border="0">

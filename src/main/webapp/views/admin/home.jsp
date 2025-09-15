@@ -5,21 +5,17 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Home - Admin</title>
+    <style>
+      .btn{display:inline-block;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid #66bb6a}
+      .btn-primary{background:#66bb6a;color:#fff}
+      .btn-ghost{background:#fff;color:#2e7d32}
+      .btn-outline{background:#fff;color:#66bb6a}
+      .btn-group{display:flex;gap:12px;flex-wrap:wrap}
+    </style>
 </head>
 <body>
-<!-- Topbar xanh lá -->
-<table width="100%" cellpadding="10" cellspacing="0" border="0" bgcolor="#2e7d32">
-  <tr>
-    <td><font color="#ffffff"><b>Ứng dụng</b></font></td>
-    <td align="right">
-      <a href="${pageContext.request.contextPath}/admin/profile"><font color="#ffffff">Hồ sơ</font></a>
-      &nbsp;|&nbsp;
-      <a href="${pageContext.request.contextPath}/logout"><font color="#ffffff">Đăng xuất</font></a>
-    </td>
-  </tr>
-</table>
+<!-- Topbar xanh lá đã được gỡ theo yêu cầu -->
 
-<!-- Nội dung -->
 <table align="center" width="90%" cellpadding="0" cellspacing="0" border="0">
   <tr><td height="16"></td></tr>
   <tr>
@@ -29,12 +25,12 @@
         <tr>
           <td>
             <h3>Xin chào, <c:out value="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}"/> (Admin)</h3>
-            <p>Chào mừng bạn đến trang chủ. Nhấn nút bên dưới để quản lý danh mục.</p>
-            <table cellpadding="10" cellspacing="0" border="0">
-              <tr>
-                <td bgcolor="#2e7d32" align="center"><a href="${pageContext.request.contextPath}/admin/category"><font color="#ffffff"><b>Danh mục của tôi (Admin)</b></font></a></td>
-              </tr>
-            </table>
+            <p>Chào mừng bạn đến trang chủ. Chọn chức năng quản trị:</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="${pageContext.request.contextPath}/admin/category">Quản lý Danh mục</a>
+              <a class="btn btn-outline" href="${pageContext.request.contextPath}/admin/video">Quản lý Video</a>
+              <a class="btn btn-outline" href="${pageContext.request.contextPath}/admin/user">Quản lý User</a>
+            </div>
           </td>
         </tr>
       </table>
